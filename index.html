@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Topic-wise Tracker</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f6f9; margin:0; padding:20px; }
+    h1 { text-align:center; }
+    .topic { background:#fff; border-radius:12px; margin:14px 0; box-shadow:0 4px 10px rgba(0,0,0,0.06); overflow:hidden; }
+    .topic-header { padding:14px 18px; cursor:pointer; font-weight:bold; background:#003153; color:#fff; }
+    .topic-content { display:none; padding:10px 18px 16px; }
+    .q { display:flex; align-items:center; gap:10px; margin:6px 0; }
+    .q span { transition:0.2s; }
+    .q.done span { text-decoration: line-through; color: gray; }
+    input[type="checkbox"] { width:16px; height:16px; }
+  </style>
+</head>
+<body>
+  <h1>📌 Topic-wise Problem Tracker</h1>
+  <div id="container"></div>
+
+<script>
+const data = {
+"Array Problems":[
+"Find the smallest number in an array",
+"Find the largest number in an array",
+"Second Smallest and Second Largest element in an array",
+"Reverse a given array → LC 344",
+"Count frequency of each element in an array",
+"Rearrange array in increasing-decreasing order",
+"Calculate sum of the elements of the array",
+"Rotate array by K elements → LC 189",
+"Average of all elements in an array",
+"Find the median of the given array → LC 4",
+"Remove duplicates from a sorted array → LC 26",
+"Remove duplicates from unsorted array → LC 217",
+"Add element in an array",
+"Find all repeating elements in an array → LC 442",
+"Find all non-repeating elements in an array → LC 136",
+"Maximum product subarray in an array → LC 152",
+"Replace each element by its rank → LC 1331",
+"Sorting elements by frequency → LC 1636",
+"Finding equilibrium index of an array",
+"Circular rotation of an array by K positions",
+"Search an element in an array → LC 704",
+"Check if Array is a subset of another array"
+],
+"Number Problems":[
+"Check if a number is palindrome → LC 9",
+"Check if a number is prime",
+"Check if a number is Armstrong number",
+"Even or Odd",
+"Sum of first N natural numbers",
+"Greatest of two numbers",
+"Leap Year or not",
+"Reverse digits of a number → LC 7",
+"Print Fibonacci upto Nth Term → LC 509",
+"Factorial of a number",
+"Power of a number → LC 50",
+"GCD of two numbers → LC 1979",
+"LCM of two numbers",
+"Sum of digits of a number → LC 258",
+"Area of Circle",
+"Roots of a Quadratic Equation"
+],
+"Number System":[
+"Convert Binary to Decimal",
+"Convert Binary to Octal",
+"Decimal to Binary",
+"Decimal to Octal",
+"Octal to Binary",
+"Octal to Decimal",
+"Convert number to words"
+],
+"Sorting Algorithms":[
+"Bubble Sort",
+"Selection Sort",
+"Insertion Sort",
+"Quick Sort → LC 912",
+"Merge Sort → LC 912"
+],
+"String Problems":[
+"Check if string is palindrome → LC 125",
+"Count vowels, consonants, spaces",
+"Remove vowels",
+"Remove spaces",
+"Reverse a String → LC 344",
+"Sum of numbers in String",
+"Frequency of characters → LC 387",
+"Check Anagram → LC 242",
+"Remove duplicates from String → LC 1047",
+"Substring in a string → LC 28",
+"Reverse words in string → LC 151"
+]
+};
+
+const container = document.getElementById("container");
+
+Object.keys(data).forEach(topic => {
+  const topicDiv = document.createElement("div");
+  topicDiv.className = "topic";
+
+  const header = document.createElement("div");
+  header.className = "topic-header";
+  header.textContent = topic;
+  header.onclick = () => {
+    content.style.display = content.style.display === "block" ? "none" : "block";
+  };
+
+  const content = document.createElement("div");
+  content.className = "topic-content";
+
+  data[topic].forEach((q,i)=>{
+    const id = topic+"-"+i;
+    const wrap = document.createElement("div");
+    wrap.className="q";
+
+    const cb = document.createElement("input");
+    cb.type="checkbox";
+    cb.checked = localStorage.getItem(id)==="true";
+
+    const txt = document.createElement("span");
+    txt.textContent=q;
+
+    if(cb.checked) wrap.classList.add("done");
+
+    cb.onchange=()=>{
+      localStorage.setItem(id,cb.checked);
+      wrap.classList.toggle("done");
+    }
+
+    wrap.append(cb,txt);
+    content.appendChild(wrap);
+  })
+
+  topicDiv.append(header,content);
+  container.appendChild(topicDiv);
+});
+</script>
+</body>
+</html>
